@@ -23,7 +23,9 @@ version = _version.version
 
 
 def find_branches():
-    branches = find_packages(where=package_basename)
+    # Only packages with build metadata supply an in-tree CLASS extension.
+    branches = [branch for branch in find_packages(where=package_basename)
+                if os.path.isfile(os.path.join(package_basedir, package_basename, branch, '_version.py'))]
     select = os.getenv('PYCLASS_BRANCHES', None)
     if select is not None:
         branches = [branch for branch in branches if branch in select]

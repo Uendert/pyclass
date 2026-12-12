@@ -54,3 +54,9 @@ Acknowledgments
 ----------------
 
 This code heavily relies on classylss: http://classylss.readthedocs.io/.
+
+Optional bpnuclass engine
+------------------------
+
+The ``pyclass.bpnuclass`` interface loads a separately installed backend.
+The standard installation builds the bundled engines independently.
